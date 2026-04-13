@@ -1,0 +1,157 @@
+:root {
+  --marble: #f6f0e5;
+  --marble-dark: #dfd2be;
+  --ink: #1f2430;
+  --gold: #c6a24f;
+  --aegean: #3f6f87;
+  --rose: #b9584a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #f9f6ef 0%, #efe3cf 100%);
+  min-height: 100vh;
+}
+
+.texture {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.hero,
+.grid,
+footer {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 92vw);
+  margin-inline: auto;
+}
+
+.hero {
+  padding: 2.5rem 0 1.5rem;
+  text-align: center;
+}
+
+.kicker,
+h1,
+h2 {
+  font-family: Cinzel, Georgia, serif;
+}
+
+.kicker {
+  margin: 0;
+  letter-spacing: 0.08em;
+  color: var(--aegean);
+}
+
+h1 {
+  margin: 0.75rem 0;
+  font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+}
+
+.lead {
+  max-width: 72ch;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.card {
+  background: color-mix(in srgb, var(--marble) 88%, #fff 12%);
+  border: 2px solid var(--marble-dark);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 10px 24px rgba(30, 22, 12, 0.09);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-image: linear-gradient(
+    90deg,
+    var(--gold) 0 12.5%,
+    transparent 12.5% 25%,
+    var(--gold) 25% 37.5%,
+    transparent 37.5% 50%,
+    var(--gold) 50% 62.5%,
+    transparent 62.5% 75%,
+    var(--gold) 75% 87.5%,
+    transparent 87.5% 100%
+  );
+  opacity: 0.55;
+}
+
+.card::before {
+  top: 0;
+}
+
+.card::after {
+  bottom: 0;
+}
+
+.metric .value {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  margin: 0.4rem 0;
+}
+
+.sub {
+  margin: 0;
+  color: #4f5668;
+}
+
+.chart-card {
+  grid-column: 1 / span 2;
+}
+
+.notes {
+  grid-column: 3;
+}
+
+footer {
+  border-top: 2px solid var(--marble-dark);
+  padding: 1rem 0 1.5rem;
+  text-align: center;
+  font-family: Cinzel, serif;
+}
+
+.up {
+  color: #0f7a42;
+}
+
+.down {
+  color: var(--rose);
+}
+
+@media (max-width: 840px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card,
+  .notes {
+    grid-column: auto;
+  }
+}
