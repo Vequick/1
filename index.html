@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agora Bitcoin — Эллинская статистика BTC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="texture"></div>
+    <header class="hero">
+      <p class="kicker">⚱ Agora Bitcoin</p>
+      <h1>Визуализация статистики Bitcoin в греческом стиле</h1>
+      <p class="lead">
+        Панель вдохновлена античными агорой и мраморными орнаментами: живые метрики,
+        тренд цены за 30 дней и ритм рынка в одной ленте.
+      </p>
+    </header>
+
+    <main class="grid">
+      <section class="card metric" id="priceCard">
+        <h2>Цена BTC (USD)</h2>
+        <p class="value" id="price">—</p>
+        <p class="sub" id="change24h">Загрузка…</p>
+      </section>
+
+      <section class="card metric">
+        <h2>Рыночная капитализация</h2>
+        <p class="value" id="marketCap">—</p>
+        <p class="sub">Источник: CoinGecko</p>
+      </section>
+
+      <section class="card metric">
+        <h2>Объём за 24ч</h2>
+        <p class="value" id="volume">—</p>
+        <p class="sub">Глобальный спот объём</p>
+      </section>
+
+      <section class="card chart-card">
+        <h2>Тренд цены за 30 дней</h2>
+        <canvas id="btcChart" aria-label="График цены Bitcoin за 30 дней" role="img"></canvas>
+      </section>
+
+      <section class="card notes">
+        <h2>О стиле</h2>
+        <p>
+          Цветовая палитра — тёплый мрамор, золото и лазурь Эгейского моря. Верхний и
+          нижний орнамент стилизован под греческий меандр.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>Ἀγορὰ δεδομένων • Данные обновляются каждые 60 секунд</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
